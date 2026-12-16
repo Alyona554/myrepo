@@ -29,6 +29,7 @@ public class PersonsServlet extends HttpServlet {
         prop = new ConnectionProperty();
     }
 
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -41,13 +42,14 @@ public class PersonsServlet extends HttpServlet {
         PersonDbDAO dao = new PersonDbDAO();
 
         try {
-            persons = dao.findAll();
             roles = daoRole.findAll();
+            request.setAttribute("roles", roles);
+
+            persons = dao.findAll();
             for (Person person : persons) {
                 person.setRole(daoRole.FindById(person.getIdRole(), roles));
             }
             request.setAttribute("persons", persons);
-            request.setAttribute("roles", roles);
         } catch (DAOException e) {
             e.printStackTrace();
         }
@@ -58,8 +60,37 @@ public class PersonsServlet extends HttpServlet {
         }
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        PersonDbDAO dao = new PersonDbDAO();
+
+        String firstName = request.getParameter("firstname");
+        String lastName = request.getParameter("lastname");
+        String email = request.getParameter("email");
+        String phone = request.getParameter("phone");
+        String roleParam = request.getParameter("role");
+
+        Long idRole = null;
+        if (roleParam != null && !roleParam.isEmpty() && !roleParam.equals("Выберите должность")) {
+            try {
+                idRole = Long.parseLong(roleParam);
+            } catch (NumberFormatException e) {
+                e.printStackTrace();
+            }
+        }
+
+        if (idRole != null) {
+            Person newPerson = new Person(null, firstName, lastName, phone, email, idRole, null);
+            try {
+                Long index = dao.insert(newPerson);
+                System.out.println("Adding person result: " + index);
+            } catch (DAOException e) {
+                e.printStackTrace();
+            }
+        }
+
         doGet(request, response);
     }
 }

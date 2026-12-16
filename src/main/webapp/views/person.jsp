@@ -76,7 +76,7 @@
                         <label for="rolename" class="col-sm-3 col-form-label">Должность</label>
                         <div class="col-sm-7">
                             <select name="role" class="form-control">
-                                <option>Выберите должность</option>
+                                <option value="">Выберите должность</option>
                                 <c:forEach var="role" items="${roles}">
                                     <option value="${role.getId()}">
                                         <c:out value="${role.getNameRole()}" />

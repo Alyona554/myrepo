@@ -26,6 +26,7 @@ public class RoleServlet extends HttpServlet {
         prop = new ConnectionProperty();
     }
 
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -47,8 +48,22 @@ public class RoleServlet extends HttpServlet {
         }
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        RoleDbDAO dao = new RoleDbDAO();
+
+        String name = request.getParameter("inputRole");
+        if (name != null && !name.trim().isEmpty()) {
+            Role newRole = new Role(name.trim());
+            try {
+                Long index = dao.insert(newRole);
+                System.out.println("Adding role result: " + index);
+            } catch (DAOException e) {
+                e.printStackTrace();
+            }
+        }
         doGet(request, response);
     }
 }
