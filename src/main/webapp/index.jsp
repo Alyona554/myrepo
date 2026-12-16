@@ -19,10 +19,10 @@
             <h2>Функции системы</h2>
             <ul class="list-group list-group-flush">
                 <li class="list-group-item list-group-item-primary">
-                    <a href="#">Сотрудники</a>
+                    <a href="${pageContext.request.contextPath}/person">Сотрудники</a>
                 </li>
                 <li class="list-group-item list-group-item-info">
-                    <a href="#">Должности</a>
+                    <a href="${pageContext.request.contextPath}/role">Должности</a>
                 </li>
             </ul>
         </div>
