@@ -33,13 +33,16 @@
                                 <td>${role.getId()}</td>
                                 <td>${role.getNameRole()}</td>
                                 <td width="20">
-                                    <a href="#" role="button" class="btn btn-outline-primary">
+                                    <a href="<c:url value='/editrole?id=${role.getId()}' />"
+                                       role="button" class="btn btn-outline-primary">
                                         <img alt="Редактировать" src="images/icon-edit.png">
                                     </a>
                                 </td>
                                 <td width="20">
-                                    <a href="#" role="button" class="btn btn-outline-primary">
-                                        <img alt="Удалить" src="images/icon-delete.png">
+                                    <a href="<c:url value='/deleterole?id=${role.getId()}' />"
+                                       role="button" class="btn btn-outline-primary">
+                                        <img alt="Удалить" src="images/icon-delete.png"
+                                             onclick="return confirm('Удалить должность с кодом: ' + ${role.getId()} + '?')">
                                     </a>
                                 </td>
                             </tr>

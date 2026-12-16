@@ -42,13 +42,16 @@
                                 <td>${person.getPhone()}</td>
                                 <td>${person.getEmail()}</td>
                                 <td width="20">
-                                    <a href="#" role="button" class="btn btn-outline-primary">
+                                    <a href="<c:url value='/editperson?id=${person.getId()}' />"
+                                       role="button" class="btn btn-outline-primary">
                                         <img alt="Редактировать" src="images/icon-edit.png">
                                     </a>
                                 </td>
                                 <td width="20">
-                                    <a href="#" role="button" class="btn btn-outline-primary">
-                                        <img alt="Удалить" src="images/icon-delete.png">
+                                    <a href="<c:url value='/deleteperson?id=${person.getId()}' />"
+                                       role="button" class="btn btn-outline-primary">
+                                        <img alt="Удалить" src="images/icon-delete.png"
+                                             onclick="return confirm('Удалить сотрудника с кодом: ' + ${person.getId()} + '?')">
                                     </a>
                                 </td>
                             </tr>
