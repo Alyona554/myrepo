@@ -3,22 +3,6 @@
 <%@ page import="domain.Role"%>
 <%@ page import="domain.Person"%>
 
-<%
-    Role r1 = new Role(1L, "директор");
-    Role r2 = new Role(2L, "бухгалтер");
-    Role r3 = new Role(3L, "менеджер");
-    Role r4 = new Role(4L, "маркетолог");
-    Role[] roles = new Role[]{r1, r2, r3, r4};
-    pageContext.setAttribute("roles", roles);
-
-    Person p1 = new Person(1L, "Иван", "Иванов", "+7 (961)-289-55-24", "ivanov@mail.ru", 1L, r1);
-    Person p2 = new Person(2L, "Петр", "Петров", "+7 (961)-289-44-39", "petrov@mail.ru", 2L, r2);
-    Person p3 = new Person(3L, "Сидор", "Сидоров", "+7 (961)-289-33-57", "sidorov@mail.ru", 3L, r3);
-    Person p4 = new Person(4L, "Иван", "Иванов", "+7 (961)-289-44-39", "ivanov@mail.ru", 4L, r4);
-    Person[] persons = new Person[]{p1, p2, p3, p4};
-    pageContext.setAttribute("persons", persons);
-%>
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -33,7 +17,6 @@
 <body>
 <div class="container-fluid">
     <jsp:include page="/views/header.jsp" />
-
     <div class="container-fluid">
         <div class="row justify-content-start">
             <div class="col-8 border bg-light px-4">
@@ -73,7 +56,6 @@
                     </tbody>
                 </table>
             </div>
-
             <div class="col-4 border px-4">
                 <form method="POST" action="">
                     <h3>Новый сотрудник</h3>
@@ -122,7 +104,6 @@
             </div>
         </div>
     </div>
-
     <jsp:include page="/views/footer.jsp" />
 </div>
 </body>

@@ -2,15 +2,6 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ page import="domain.Role"%>
 
-<%
-    Role r1 = new Role(1L, "директор");
-    Role r2 = new Role(2L, "бухгалтер");
-    Role r3 = new Role(3L, "менеджер");
-    Role r4 = new Role(4L, "маркетолог");
-    Role[] roles = new Role[]{r1, r2, r3, r4};
-    pageContext.setAttribute("roles", roles);
-%>
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -25,7 +16,6 @@
 <body>
 <div class="container-fluid">
     <jsp:include page="/views/header.jsp" />
-
     <div class="container-fluid">
         <div class="row justify-content-start">
             <div class="col-8 border bg-light px-4">
@@ -57,7 +47,6 @@
                     </tbody>
                 </table>
             </div>
-
             <div class="col-4 border px-4">
                 <form method="POST" action="">
                     <h3>Новая должность</h3>
@@ -77,7 +66,6 @@
             </div>
         </div>
     </div>
-
     <jsp:include page="/views/footer.jsp" />
 </div>
 </body>
